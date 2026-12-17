@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Sistem Ronda SMART - Desa Situraja Utara</title>
+  <link id="dynamic_favicon" rel="icon" type="image/png" href="<?= typeof initialFaviconUrl !== 'undefined' && initialFaviconUrl ? initialFaviconUrl : 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Lambang_Kabupaten_Sumedang.png/150px-Lambang_Kabupaten_Sumedang.png' ?>">
+  <link id="dynamic_shortcut_icon" rel="shortcut icon" type="image/png" href="<?= typeof initialFaviconUrl !== 'undefined' && initialFaviconUrl ? initialFaviconUrl : 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Lambang_Kabupaten_Sumedang.png/150px-Lambang_Kabupaten_Sumedang.png' ?>">
+  <link id="dynamic_apple_icon" rel="apple-touch-icon" href="<?= typeof initialFaviconUrl !== 'undefined' && initialFaviconUrl ? initialFaviconUrl : 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Lambang_Kabupaten_Sumedang.png/150px-Lambang_Kabupaten_Sumedang.png' ?>">
+
+  <!-- Preconnect CDN agar pemuatan CSS/JS lebih cepat -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- External Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-bootstrap-4/bootstrap-4.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer onerror="(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js';document.head.appendChild(s);})();"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+  <!-- Perekam Error Script Global Sejak Awal -->
+  <script>
+    window.__APP_SCRIPT_ERRORS__ = window.__APP_SCRIPT_ERRORS__ || [];
+    window.__APP_SCRIPT_ERRORS_BY_FILE__ = window.__APP_SCRIPT_ERRORS_BY_FILE__ || {};
+    window.__MISSING_MODULES__ = window.__MISSING_MODULES__ || [];
+    window.__MISSING_MODULES_DETAIL__ = window.__MISSING_MODULES_DETAIL__ || {};
+    window.__RSM_CURRENT_INC__ = 'Index(head)';
+    if (!window.__APP_SCRIPT_ERROR_BOUND__) {
+      window.__APP_SCRIPT_ERROR_BOUND__ = true;
+      window.addEventListener('error', function(ev) {
+        try {
+          var msg = (ev && ev.message) ? ev.message : 'Script error';
+          var inc = window.__RSM_CURRENT_INC__ ? (' [' + window.__RSM_CURRENT_INC__ + ']') : '';
+          var src = (ev && ev.filename) ? String(ev.filename).split('/').pop().split('?')[0] : '';
+          var loc = (ev && ev.lineno) ? (' (' + (src ? (src + ' ') : '') + 'baris ' + ev.lineno + ':' + (ev.colno || 0) + ')') : '';
+          var fullErr = msg + inc + loc;
+          window.__APP_SCRIPT_ERRORS__.push(fullErr);
+          if (window.__RSM_CURRENT_INC__) {
+            window.__APP_SCRIPT_ERRORS_BY_FILE__[window.__RSM_CURRENT_INC__] =
+              window.__APP_SCRIPT_ERRORS_BY_FILE__[window.__RSM_CURRENT_INC__] || [];
+            window.__APP_SCRIPT_ERRORS_BY_FILE__[window.__RSM_CURRENT_INC__].push(fullErr);
+          }
+        } catch(e) {}
+      });
+    }
+  </script>
+
+  <!-- Stylesheet Modular -->
+  <?!= include('Style'); ?>
+</head>
+<body>
+
+  <!-- Overlay Loader -->
+  <div id="loader-overlay" class="loader-overlay">
+    <div class="loader-box text-center">
+      <div class="spinner-border text-success" role="status" style="width: 3.5rem; height: 3.5rem;"></div>
+      <h5 id="loader_app_title" class="mt-3 text-success fw-bold">SISTEM RONDA — Memproses Data Sistem...</h5>
+      <p id="loader_app_subtitle" class="text-muted small">Sistem Register Online &amp; Data Desa &bull; Desa Situraja Utara</p>
+    </div>
+  </div>
+
+  <!-- Halaman Login -->
+  <?!= include('PageLogin'); ?>
+  <!-- Studio Pembuat Banner Kegiatan Full Layar -->
+  <?!= include('PageBanner'); ?>
+  <datalist id="daftarAlamatDusunPenduduk"></datalist>
+
+  <!-- Aplikasi Utama (Per Halaman / Modul) -->
+  <div id="app-container" class="d-none">
+    <?!= include('PageDashboard'); ?>
+    <?!= include('PageRegisterSurat'); ?>
+    <?!= include('PageBukuAdministrasi'); ?>
+    <?!= include('PagePemerintahan'); ?>
+    <?!= include('PagePertanahanPBB'); ?>
+    <?!= include('PageDokumentasi'); ?>
+    <?!= include('PageProdukHukum'); ?>
+    <?!= include('PageAspirasi'); ?>
+    <?!= include('PageSitasya'); ?>
+    <?!= include('PageManajemenUser'); ?>
+    <?!= include('PageProfilUser'); ?>
+    <?!= include('PageSetting'); ?>
+    <?!= include('PageWarga'); ?>
+    <?!= include('PageBeritaGaleri'); ?>
+    <?!= include('PageRegisterNikah'); ?>
+    <?!= include('PageAsetSipades'); ?>
+    <?!= include('PageAbsensi'); ?>
+    <?!= include('PageUmkm'); ?>
+    <?!= include('PagePasar'); ?>
+    <?!= include('PageKesejahteraan'); ?>
+    <?!= include('PagePetaDesa'); ?>
+  </div>
+
+  <!-- Modal Dialog Modular -->
+  <?!= include('ModalsRegister'); ?>
+  <?!= include('ModalsKependudukan'); ?>
+  <?!= include('ModalsAdministrasi'); ?>
+
+  <!-- Template Cetak Resmi -->
+  <?!= include('PrintTemplates'); ?>
+
+  <!-- Routing Halaman Awal & Penyesuaian Tema Waktu Halaman Login -->
+  <script>
+    window.INITIAL_PAGE = "<?= typeof initialPage !== 'undefined' ? initialPage : '' ?>";
+    window.INITIAL_DIRECT_SERVICE = "<?= typeof initialDirectService !== 'undefined' ? initialDirectService : '' ?>";
+    window.INITIAL_DIRECT_TAB = "<?= typeof initialDirectTab !== 'undefined' ? initialDirectTab : '' ?>";
+    window.WEB_APP_BASE_URL = "<?= typeof webAppBaseUrl !== 'undefined' ? webAppBaseUrl : '' ?>";
+    window.__INITIAL_WEBSITE_SETTING__ = <?!= typeof initialWebsiteSettingJson !== 'undefined' ? initialWebsiteSettingJson : 'null' ?>;
+    window.__INITIAL_LOGIN_VIDEO__ = <?!= typeof initialLoginVideoJson !== 'undefined' ? initialLoginVideoJson : 'null' ?>;
+    window.__APP_SCRIPT_ERRORS__ = window.__APP_SCRIPT_ERRORS__ || [];
+    window.__MISSING_MODULES__ = window.__MISSING_MODULES__ || [];
+    window.__MISSING_MODULES_DETAIL__ = window.__MISSING_MODULES_DETAIL__ || {};
+    (function() {
+      try {
+        var initCfg = (window.__INITIAL_WEBSITE_SETTING__ && typeof window.__INITIAL_WEBSITE_SETTING__ === 'object') ? window.__INITIAL_WEBSITE_SETTING__ : null;
+        if (!initCfg) {
+          try {
+            var rawLsCfg = window.localStorage ? window.localStorage.getItem('websiteSettingCache') : '';
+            if (rawLsCfg) initCfg = JSON.parse(rawLsCfg);
+          } catch (eLsCfg) {}
+        }
+        if (initCfg) {
+          var toTitle = function(s) {
+            return String(s || '').toLowerCase().replace(/\b([a-z])/g, function(m, c) { return c.toUpperCase(); }).trim();
+          };
+          var rawPemkab = String(initCfg.nama_pemkab || '').replace(/^\s*(pemerintah|pemkab|pemkot)\s+/i, '').trim();
+          var kabTitle = rawPemkab ? toTitle(rawPemkab) : toTitle(initCfg.nama_kabupaten_title ? ('Kabupaten ' + initCfg.nama_kabupaten_title) : 'Kabupaten Sumedang');
+          if (kabTitle && !/^(kabupaten|kab\.?|kota)\b/i.test(kabTitle)) kabTitle = 'Kabupaten ' + kabTitle;
+          var kabShort = kabTitle.replace(/^(kabupaten|kab\.?|kota)\s+/i, '').trim() || 'Sumedang';
+          var kabAbbr = /^kota\b/i.test(kabTitle) ? kabTitle : ('Kab. ' + kabShort);
+          var rawDesa = String(initCfg.nama_desa || initCfg.nama_desa_title || '').trim();
+          var desaTitle = rawDesa ? toTitle(rawDesa) : 'Desa Situraja Utara';
+          if (desaTitle && !/^(desa|kelurahan|kel\.?)\b/i.test(desaTitle)) desaTitle = 'Desa ' + desaTitle;
+          var setBootTxt = function(id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+          var bootAppTitle = String(initCfg.nama_aplikasi || 'SISTEM RONDA SMART').trim();
+          var bootAppSub = String(initCfg.subjudul_aplikasi || '').trim();
+          var bootAppCombined = bootAppSub ? (bootAppTitle + ' \u2014 ' + bootAppSub) : bootAppTitle;
+          document.title = bootAppCombined + ' - ' + desaTitle;
+          setBootTxt('welcome_kabupaten_label', kabTitle);
+          setBootTxt('welcome_desa_label', desaTitle + ' - ' + kabShort);
+          setBootTxt('welcome_app_title', bootAppTitle);
+          setBootTxt('welcome_app_subtitle', bootAppSub);
+          setBootTxt('welcome_mobile_app_label', bootAppCombined);
+          setBootTxt('welcome_mobile_wilayah_badge', desaTitle + ' \u2022 ' + kabTitle);
+          setBootTxt('login_hero_kabupaten_label', kabTitle);
+          setBootTxt('login_hero_desa_label', desaTitle + ' - ' + kabShort);
+          setBootTxt('login_hero_app_title', bootAppTitle);
+          setBootTxt('login_wilayah_badge', desaTitle + ' - ' + kabAbbr);
+          setBootTxt('login_app_title', bootAppTitle);
+          setBootTxt('login_app_subtitle', bootAppSub);
+          setBootTxt('dash_app_title', bootAppTitle);
+          setBootTxt('dash_app_subtitle', bootAppSub || 'Sistem Register Online & Data Desa');
+          setBootTxt('dash_brand_app_label', bootAppCombined);
+          setBootTxt('dash_copyright_app', bootAppCombined);
+          setBootTxt('wrg_app_title', bootAppTitle);
+          setBootTxt('wrg_app_subtitle', bootAppSub);
+          setBootTxt('loader_app_title', bootAppTitle + ' \u2014 Memproses Data...');
+          setBootTxt('loader_app_subtitle', (bootAppSub ? (bootAppSub + ' \u2022 ') : '') + desaTitle);
+          setBootTxt('dash_copyright_desa', desaTitle);
+          if (initCfg.logo_url) {
+            var logoBoot = String(initCfg.logo_url).trim();
+            if (logoBoot && !/wikimedia\.org/i.test(logoBoot)) {
+              var mDrv = logoBoot.match(/(?:id=|\/d\/|googleusercontent\.com\/d\/)([a-zA-Z0-9_-]{15,})/);
+              if (mDrv && mDrv[1]) logoBoot = 'https://drive.google.com/thumbnail?id=' + mDrv[1] + '&sz=w400';
+              ['welcome_region_logo', 'login_hero_region_logo'].forEach(function(lid) {
+                var im = document.getElementById(lid);
+                if (im) { im.src = logoBoot; im.classList.remove('d-none'); }
+              });
+            }
+          }
+        }
+      } catch (eInitWil) {}
+      try {
+        var wp = document.getElementById('welcome-page');
+        var lp = document.getElementById('login-page');
+        var qSrch = (window.location && window.location.search) ? window.location.search : '';
+        var isDirectBoot = !!(window.INITIAL_DIRECT_SERVICE || /[?&]page=(?:buku-tamu|aspirasi|ikm|emoticon|umkm|pasar|pasar-umkm)\b/i.test(qSrch));
+        if (isDirectBoot && wp && lp) {
+          wp.classList.add('d-none');
+          wp.style.setProperty('display', 'none', 'important');
+          lp.classList.remove('d-none');
+          lp.style.removeProperty('display');
+        }
+        var now = new Date();
+        var tahunBootEl = document.getElementById('dash_copyright_tahun');
+        if (tahunBootEl) tahunBootEl.textContent = String(now.getFullYear());
+        var jam = now.getHours(), menit = now.getMinutes();
+        try {
+          var pts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now);
+          var hp = pts.find(function(p) { return p.type === 'hour'; });
+          var mp = pts.find(function(p) { return p.type === 'minute'; });
+          if (hp && !isNaN(Number(hp.value))) jam = Number(hp.value) % 24;
+          if (mp && !isNaN(Number(mp.value))) menit = Number(mp.value) % 60;
+        } catch (eT) {}
+        var tot = jam * 60 + menit;
+        var jStr = String(jam).padStart(2, '0') + ':' + String(menit).padStart(2, '0');
+        var lbl = 'Selamat Malam \u2022 ' + jStr + ' WIB', ico = 'fas fa-moon text-info', css = 'rsm-login-malam';
+        if (tot >= 300 && tot < 600) { lbl = 'Selamat Pagi \u2022 ' + jStr + ' WIB'; ico = 'fas fa-cloud-sun text-warning'; css = 'rsm-login-pagi'; }
+        else if (tot >= 600 && tot < 900) { lbl = 'Selamat Siang \u2022 ' + jStr + ' WIB'; ico = 'fas fa-sun text-warning'; css = 'rsm-login-siang'; }
+        else if (tot >= 900 && tot < 1080) { lbl = 'Selamat Senja \u2022 ' + jStr + ' WIB'; ico = 'fas fa-cloud-moon text-warning'; css = 'rsm-login-senja'; }
+        if (wp) wp.classList.add(css);
+        if (lp) lp.classList.add(css);
+        var bIco = document.querySelector('#loginVideoTimeBadge i');
+        if (bIco) bIco.className = ico;
+        var bLbl = document.getElementById('loginVideoTimeLabel');
+        if (bLbl) bLbl.textContent = lbl;
+      } catch (eBoot) {}
+    })();
+  </script>
+
+  <!-- External JS Dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.8/dist/sweetalert2.all.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.8/sweetalert2.all.min.js';document.head.appendChild(s);"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Script Aplikasi Modular Per Halaman -->
+  <script>window.__RSM_CURRENT_INC__='JsCore';</script>
+  <?!= include('JsCore'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsSetting';</script>
+  <?!= include('JsSetting'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsRegisterSurat';</script>
+  <?!= include('JsRegisterSurat'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsWilayahIndonesia';</script>
+  <?!= include('JsWilayahIndonesia'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsKependudukan';</script>
+  <?!= include('JsKependudukan'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsLaporanKependudukan';</script>
+  <?!= include('JsLaporanKependudukan'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsKartuKeluarga';</script>
+  <?!= include('JsKartuKeluarga'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsPertanahanPBB';</script>
+  <?!= include('JsPertanahanPBB'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsIKM';</script>
+  <?!= include('JsIKM'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsModulDesa';</script>
+  <?!= include('JsModulDesa'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsSitasya';</script>
+  <?!= include('JsSitasya'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsManajemenUser';</script>
+  <?!= include('JsManajemenUser'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsWarga';</script>
+  <?!= include('JsWarga'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsBeritaGaleri';</script>
+  <?!= include('JsBeritaGaleri'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsRegisterNikah';</script>
+  <?!= include('JsRegisterNikah'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsAsetSipades';</script>
+  <?!= include('JsAsetSipades'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsAbsensi';</script>
+  <?!= include('JsAbsensi'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsUmkm';</script>
+  <?!= include('JsUmkm'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsPasar';</script>
+  <?!= include('JsPasar'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsBanner';</script>
+  <?!= include('JsBanner'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsKesejahteraan';</script>
+  <?!= include('JsKesejahteraan'); ?>
+  <script>window.__RSM_CURRENT_INC__='JsPetaDesa';</script>
+  <?!= include('JsPetaDesa'); ?>
+  <script>window.__RSM_CURRENT_INC__='runtime';</script>
+
+</body>
+</html>
