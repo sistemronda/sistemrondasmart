@@ -145,13 +145,25 @@
             return createRunner({ success: cfg.success, failure: cfg.failure, userObj: obj });
           };
         }
-        if (typeof prop === 'string') {
-          return function () {
-            var args = Array.prototype.slice.call(arguments);
-            invokeGasServer(prop, args, cfg.success, cfg.failure, cfg.userObj);
-          };
+        if (
+          prop === '__isRsmSafeProxy' ||
+          prop === '__rawRun' ||
+          prop === 'then' ||
+          prop === 'toJSON' ||
+          prop === 'valueOf' ||
+          prop === 'toString' ||
+          prop === 'constructor' ||
+          prop === 'inspect' ||
+          prop === 'nodeType' ||
+          typeof prop !== 'string' ||
+          prop.charAt(0) === '_'
+        ) {
+          return undefined;
         }
-        return undefined;
+        return function () {
+          var args = Array.prototype.slice.call(arguments);
+          invokeGasServer(prop, args, cfg.success, cfg.failure, cfg.userObj);
+        };
       }
     });
   }
