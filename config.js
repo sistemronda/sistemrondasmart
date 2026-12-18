@@ -10,3 +10,4 @@
  * 3. Commit & push perubahan ini ke GitHub.
  */
 window.GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx9J7eCMIxrBlbCo-aFuwZb8zNMgNtaY3W3GcPQAFseMlGqNKh3V8yX3WbdPv3WJx6L/exec";
+
